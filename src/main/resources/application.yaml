@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: api_backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/api_open_platform?connectionTimeZone=Asia/Shanghai&forceConnectionTimeZoneToSession=true
+    username: root
+    password: 123456
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+
+
+server:
+  port: 8080
