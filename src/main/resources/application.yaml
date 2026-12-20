@@ -13,3 +13,10 @@ mybatis-plus:
 
 server:
   port: 8080
+
+
+app:
+  jwt:
+    issuer: api-backend
+    secret-base64: ${APP_JWT_SECRET_BASE64:W68mGbM5+sI8IA9EkVtnQ4JmuiGwswYosBjWTldAfv8=}
+    ttl: 2h

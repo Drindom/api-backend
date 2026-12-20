@@ -4,9 +4,13 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.drindom.api.model.entity.base.TimedEntity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
+@SuperBuilder
+@NoArgsConstructor
 @TableName("interface_info")
 public class InterfaceInfo extends TimedEntity {
     /** 接口名称 */

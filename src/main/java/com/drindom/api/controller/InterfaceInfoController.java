@@ -23,7 +23,8 @@ public class InterfaceInfoController {
 
     @GetMapping
     public ApiResult<PageVO<InterfaceInfoListVO>> list(
-            @Valid PageDTO pageDTO, InterfaceInfoQueryDTO queryDTO) {
+            @Valid PageDTO pageDTO,
+            @Valid InterfaceInfoQueryDTO queryDTO) {
         PageVO<InterfaceInfoListVO> pageVO = interfaceInfoService.page(pageDTO, queryDTO);
         return ApiResult.ok(pageVO);
     }
@@ -36,43 +37,34 @@ public class InterfaceInfoController {
     }
 
     @PostMapping
-    public ApiResult<Void> create(
-            @RequestHeader("X-User-Id") Long userId,
-            @RequestBody @Valid InterfaceInfoCreateDTO createDTO) {
-        interfaceInfoService.create(userId, createDTO);
+    public ApiResult<Void> create(@RequestBody @Valid InterfaceInfoCreateDTO createDTO) {
+        interfaceInfoService.create(createDTO);
         return ApiResult.ok();
     }
 
     @PutMapping("/{id}")
     public ApiResult<Void> update(
-            @RequestHeader("X-User-Id") Long userId,
             @PathVariable @Positive(message = "接口 id 必须为正数") Long id,
             @RequestBody @Valid InterfaceInfoUpdateDTO updateDTO) {
-        interfaceInfoService.update(userId, id, updateDTO);
+        interfaceInfoService.update(id, updateDTO);
         return ApiResult.ok();
     }
 
     @PutMapping("/{id}/publish")
-    public ApiResult<Void> publish(
-            @RequestHeader("X-User-Id") Long userId,
-            @PathVariable @Positive(message = "接口 id 必须为正数") Long id) {
-        interfaceInfoService.publish(userId, id);
+    public ApiResult<Void> publish(@PathVariable @Positive(message = "接口 id 必须为正数") Long id) {
+        interfaceInfoService.publish(id);
         return ApiResult.ok();
     }
 
     @PutMapping("/{id}/unpublish")
-    public ApiResult<Void> unpublish(
-            @RequestHeader("X-User-Id") Long userId,
-            @PathVariable @Positive(message = "接口 id 必须为正数") Long id) {
-        interfaceInfoService.unpublish(userId, id);
+    public ApiResult<Void> unpublish(@PathVariable @Positive(message = "接口 id 必须为正数") Long id) {
+        interfaceInfoService.unpublish(id);
         return ApiResult.ok();
     }
 
     @DeleteMapping("/{id}")
-    public ApiResult<Void> delete(
-            @RequestHeader("X-User-Id") Long userId,
-            @PathVariable @Positive(message = "接口 id 必须为正数") Long id) {
-        interfaceInfoService.delete(userId, id);
+    public ApiResult<Void> delete(@PathVariable @Positive(message = "接口 id 必须为正数") Long id) {
+        interfaceInfoService.delete(id);
         return ApiResult.ok();
     }
 
